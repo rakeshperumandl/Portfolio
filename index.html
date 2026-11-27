@@ -1,55 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>My Portfolio</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0 ">
-        <meta charset="UTF-8">
-        <meta name="description" content="personal portfolio, website of rakesh perumandla, showcasing projects , skills, and contact information.">
-        <meta name="keywords" content="rakesh perumandla, portfolio, web developer, mechatronic engineer, full stack, projects, design, personal site.">
-        <meta name="author" content="Rakesh Perumandla">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <header>
-            <nav>
-                <ul>
-                    <li>
-                    <a href="#home">Home</a>
-                    </li>
-                    <li>
-                    <a href="#about">about</a>
-                    </li>
-                    <li>
-                    <a href="#contact">contact</a>
-                    </li>    
-                </ul>
-            </nav>
-            <h1>RAKESH PERUMANDLA</h1>
-            <p>Mechatronics Engineer sliding into software</p> 
-        </header>
-        <main>
-            <section id="about">
-                <h2>About Me</h2>
-                <p>I am Mechatronics engineer with masters degree. loves mechanical design and write code. iam jack of many. ablity to work with solidworks, matlab, ladderlogic html, css, javascript,labview.Mechatronics Engineer with hands-on experience in motion control, data acquisition, embedded 
-systems, and multidisciplinary integration. Skilled in SolidWorks Electrical, AutoCAD Electrical, 
-MATLAB/Simulink, and LabVIEW. Proven ability to lead cross-functional engineering teams and develop 
-intelligent systems from prototype to deployment. </p>
-                <img src="https://via.placeholder.com/200" alt="profile picture">
-            </section>
-            <section id="projects">
-                <h2>Projects</h2>
-                <div class="project-container">
-                    <div class="project-card">
-                        <h3>animatronic arm</h3>
-                        <p>The control system reads the programmed instructions and communicates them to the actuators. The actuators then move the joints, causing the robotic arm to perform the desired motion. Sensors provide feedback about the arm's position, forces involved, and surroundings</p>
-                    </div>
-                    <div class="project-card">
-                        <h3>Digital Twin</h3>
-                        <p>A digital twin is a virtual, data-rich model of a physical product, process, or system that is continuously updated with real-time information from its real-world counterpart via sensors and other devices. This synchronized digital replica allows for monitoring, analysis, simulation, and prediction of performance without impacting the physical asset, leading to improved efficiency, faster development, minimized failure rates, and innovative new business opportunities</p>
-                    </div>
-                </div>
-            </section>
-        </main>
-        <footer>copyright text</footer>
-    </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rakesh Perumandla | Automation Engineer</title>
+  <meta name="description" content="Portfolio of Rakesh Perumandla, an automation engineer working across PLC programming, robotic arms, electrical design and full-stack monitoring software.">
+  <meta name="author" content="Rakesh Perumandla">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <nav aria-label="Main">
+      <a href="#home" class="brand">Rakesh Perumandla</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>I write the control logic for machines, and the software that watches them.</h1>
+      <p class="lead">Automation engineer in Hyderabad. MSc in Mechatronics and Intelligent Machines. Open to relocation within India.</p>
+
+      <div class="ladder" id="ladder" data-on="false">
+        <span class="wire live"></span>
+        <button type="button" class="contact" id="start">Start</button>
+        <span class="wire"></span>
+        <button type="button" class="contact" id="stop">Stop</button>
+        <span class="wire"></span>
+        <span class="coil" id="coil">Run</span>
+      </div>
+      <p class="caption" id="status" aria-live="polite">Press Start. The rung holds itself on until Stop breaks it, the same logic behind most of the machines I program.</p>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I work across the whole machine: PLC programs on Delta and Mitsubishi controllers, electrical schematics, robotic arm integration, and the React, FastAPI and PyQt6 applications that monitor and control it all. At HBL's EME Division I have shipped control systems and monitoring software to the factory floor, often as the only developer.</p>
+      <p>I started in mechanical and mechatronics engineering, and I am moving steadily toward software while keeping the hardware knowledge that makes the software useful.</p>
+    </section>
+
+    <section id="work">
+      <h2>Work</h2>
+
+      <h3 class="group">Software</h3>
+      <article>
+        <h4>Aneka, humidity monitoring system</h4>
+        <p>Monitors relative humidity from 54 sensors across 9 production lines. Sensor data travels from the controller to the backend over RS485 and Modbus. I was the sole developer.</p>
+        <p class="tags">React, Electron, Python, FastAPI, Modbus, RS485</p>
+      </article>
+      <article>
+        <h4>LT800 printer control application</h4>
+        <p>A desktop application that controls and monitors the print head of an LT800 continuous inkjet printer. A Delta PLC moves the print head at a set speed and length, then sends a completion signal back to the application.</p>
+        <p class="tags">PyQt6, Delta PLC</p>
+      </article>
+      <article>
+        <h4>ISAT chamber web application</h4>
+        <p>A web application for real-time monitoring and control of an ISAT chamber.</p>
+        <p class="tags">React, Python</p>
+      </article>
+
+      <h3 class="group">Robotics</h3>
+      <article>
+        <h4>Dobot Nova5 and MG400 cells</h4>
+        <p>Improved cycle efficiency on the Nova5 through motion and path planning. Programmed conveyor pick-and-place on the MG400, and built cell stacking routines with 0.2 mm placement accuracy.</p>
+        <p class="tags">Dobot Nova5, Dobot MG400, Motion planning</p>
+      </article>
+
+      <h3 class="group">PLC systems</h3>
+      <article>
+        <h4>Online shearing</h4>
+        <p>Cuts sheets to a set length, then hands them to a Dobot that places them on the conveyor.</p>
+        <p class="tags">Mitsubishi PLC, HMI</p>
+      </article>
+      <article>
+        <h4>Battery stacking</h4>
+        <p>Stacks battery cells horizontally, aligns them with hydraulic and pneumatic systems, then ties them together.</p>
+        <p class="tags">Mitsubishi PLC, HMI</p>
+      </article>
+      <article>
+        <h4>Cell washing</h4>
+        <p>A gantry and basket system that moves cells between chemical baths for cleaning.</p>
+        <p class="tags">Mitsubishi PLC, HMI</p>
+      </article>
+
+      <h3 class="group">Electrical design</h3>
+      <article>
+        <h4>Schematics for four production projects</h4>
+        <p>Designed electrical schematics for online shearing, powder lifting, chemical drum rolling and conveyor pick-and-place.</p>
+        <p class="tags">QElectroTech</p>
+      </article>
+
+      <h3 class="group">Independent projects</h3>
+      <article>
+        <h4>Digital twin of a magnetic levitation system</h4>
+        <p>A MATLAB and Simulink simulation with predictive algorithms for dynamic motion control.</p>
+        <p class="tags">MATLAB, Simulink</p>
+      </article>
+      <article>
+        <h4>Animatronic arm</h4>
+        <p>A robotic arm with relay-based motion control.</p>
+        <p class="tags">Relays, Electromechanical design</p>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">Sep 2025 to present</p>
+          <h4>Automation Engineer, HBL EME Division, Hyderabad</h4>
+          <p>Control logic, HMI, wiring design and full-stack monitoring applications for production lines.</p>
+        </li>
+        <li>
+          <p class="when">Mar 2022 to May 2025</p>
+          <h4>Manager, Select Service Partner, Preston, UK</h4>
+          <p>Supervised teams, kept operations compliant with safety standards, and improved workflow efficiency by 15% through task delegation.</p>
+        </li>
+        <li>
+          <p class="when">Aug 2019 to Jan 2021</p>
+          <h4>Mechatronics Engineer, IOLAR Technologies, Hyderabad</h4>
+          <p>Designed a compact OBD-II vehicle diagnostics tracker that improved fault detection accuracy by 20%, analysed failures in two-wheeler systems, and prototyped a portable electromechanical bike washer.</p>
+        </li>
+      </ol>
+
+      <h3 class="group">Education</h3>
+      <article>
+        <h4>MSc Mechatronics and Intelligent Machines</h4>
+        <p>University of Central Lancashire, UK, 2021 to 2023. CNC control logic and CAN-bus data logging for a vehicle, including reverse-engineering the OBD-II protocol.</p>
+      </article>
+      <article>
+        <h4>BTech Mechanical Engineering (Mechatronics)</h4>
+        <p>Mahatma Gandhi Institute of Technology (JNTUH), Hyderabad, 2015 to 2019. Built an emission data acquisition module and a colour-sorting system.</p>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Controls</dt>
+        <dd>PLC programming (Delta, Mitsubishi), HMI development, Modbus and RS485 instrumentation, robotic arms (Dobot), sensor integration</dd>
+        <dt>Software</dt>
+        <dd>React, JavaScript, Python, FastAPI, PyQt6, Lua</dd>
+        <dt>Design</dt>
+        <dd>SolidWorks, AutoCAD, QElectroTech</dd>
+        <dt>Simulation</dt>
+        <dd>MATLAB, Simulink, LabVIEW, digital twins</dd>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>I am open to automation, controls and software roles across India. The quickest way to reach me is email.</p>
+      <ul class="links">
+        <li><a href="mailto:rakesh.perumandla@outlook.com">rakesh.perumandla@outlook.com</a></li>
+        <li><a href="https://linkedin.com/in/rakesh-perumandla">linkedin.com/in/rakesh-perumandla</a></li>
+        <li><a href="https://github.com/rakeshperumandl">github.com/rakeshperumandl</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Rakesh Perumandla</footer>
+
+  <script>
+    (function () {
+      var ladder = document.getElementById('ladder');
+      var status = document.getElementById('status');
+      function set(on) {
+        ladder.dataset.on = on;
+        status.textContent = on
+          ? 'Run is energized. The rung is holding itself on. Press Stop to break it.'
+          : 'Run is off. Press Start to energize the rung.';
+      }
+      document.getElementById('start').addEventListener('click', function () { set(true); });
+      document.getElementById('stop').addEventListener('click', function () { set(false); });
+    })();
+  </script>
+</body>
 </html>

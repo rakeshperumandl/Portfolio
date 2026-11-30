@@ -200,3 +200,75 @@ footer {
   html { scroll-behavior: auto; }
   .wire, .coil { transition: none; }
 }
+
+/* Animated pick-and-place scene */
+.scene { margin-top: 2rem; max-width: 520px; }
+.scene svg { width: 100%; height: auto; display: block; }
+.belt { fill: var(--rail); }
+.arm { stroke: var(--ink); stroke-width: 8; stroke-linecap: round; }
+.hub { fill: var(--ink); }
+.cell { fill: var(--hot); stroke: var(--ink); stroke-width: 2; }
+.arm-g { transform-origin: 200px 60px; animation: swing 6s ease-in-out infinite; }
+.cell-in { animation: cin 6s linear infinite; }
+.cell-carry { animation: ccar 6s linear infinite; }
+.cell-out { animation: cout 6s linear infinite; }
+
+@keyframes swing {
+  0%, 35% { transform: rotate(30deg); }
+  60%, 75% { transform: rotate(-30deg); }
+  100% { transform: rotate(30deg); }
+}
+@keyframes cin {
+  0% { transform: translateX(0); opacity: 1; }
+  30%, 34% { transform: translateX(80px); opacity: 1; }
+  35%, 99% { transform: translateX(80px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes ccar {
+  0%, 35% { opacity: 0; }
+  36%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+@keyframes cout {
+  0%, 60% { transform: translateX(0); opacity: 0; }
+  61% { transform: translateX(0); opacity: 1; }
+  85% { transform: translateX(80px); opacity: 1; }
+  92%, 100% { transform: translateX(80px); opacity: 0; }
+}
+
+/* Rail that energizes with scroll */
+main::after {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  top: 0;
+  width: 2px;
+  height: calc(var(--p, 0) * 100%);
+  background: var(--hot);
+}
+
+/* Simulated sensor grid */
+.sensors {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 8px;
+  max-width: 340px;
+  margin-top: 0.9rem;
+}
+.sensors span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: opacity 0.6s ease;
+}
+
+@media (max-width: 600px) {
+  main::after { left: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arm-g, .cell-in, .cell-carry, .cell-out { animation: none; }
+  .arm-g { transform: rotate(30deg); }
+  .cell-carry, .cell-out { display: none; }
+  .sensors span { transition: none; }
+}

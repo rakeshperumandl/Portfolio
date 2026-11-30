@@ -30,6 +30,21 @@
       <h1>I write the control logic for machines, and the software that watches them.</h1>
       <p class="lead">Automation engineer in Hyderabad. MSc in Mechatronics and Intelligent Machines. Open to relocation within India.</p>
 
+      <figure class="scene">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Animation of a robotic arm moving battery cells from one conveyor belt to another">
+          <rect class="belt" x="30" y="186" width="130" height="10" rx="3"/>
+          <rect class="belt" x="240" y="186" width="130" height="10" rx="3"/>
+          <circle class="cell cell-in" cx="54" cy="174" r="12"/>
+          <circle class="cell cell-out" cx="266" cy="174" r="12"/>
+          <g class="arm-g">
+            <line class="arm" x1="200" y1="60" x2="200" y2="180"/>
+            <circle class="cell cell-carry" cx="200" cy="192" r="12"/>
+          </g>
+          <rect class="hub" x="186" y="44" width="28" height="28" rx="6"/>
+        </svg>
+        <figcaption class="caption">Pick and place, the kind of routine I program on Dobot arms.</figcaption>
+      </figure>
+
       <div class="ladder" id="ladder" data-on="false">
         <span class="wire live"></span>
         <button type="button" class="contact" id="start">Start</button>
@@ -55,6 +70,8 @@
         <h4>Aneka, humidity monitoring system</h4>
         <p>Monitors relative humidity from 54 sensors across 9 production lines. Sensor data travels from the controller to the backend over RS485 and Modbus. I was the sole developer.</p>
         <p class="tags">React, Electron, Python, FastAPI, Modbus, RS485</p>
+        <div class="sensors" id="sensors" aria-hidden="true"></div>
+        <p class="caption">Each column is a production line, each dot a sensor. The readings here are simulated, not live data.</p>
       </article>
       <article>
         <h4>LT800 printer control application</h4>
@@ -181,6 +198,40 @@
       }
       document.getElementById('start').addEventListener('click', function () { set(true); });
       document.getElementById('stop').addEventListener('click', function () { set(false); });
+
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Simulated sensor grid: 9 lines x 6 sensors */
+      var grid = document.getElementById('sensors');
+      var dots = [];
+      for (var i = 0; i < 54; i++) {
+        var d = document.createElement('span');
+        d.style.opacity = 0.35 + Math.random() * 0.65;
+        grid.appendChild(d);
+        dots.push(d);
+      }
+      if (!still) {
+        setInterval(function () {
+          for (var n = 0; n < 8; n++) {
+            dots[Math.floor(Math.random() * 54)].style.opacity = 0.2 + Math.random() * 0.8;
+          }
+        }, 500);
+      }
+
+      /* The rail energizes as you scroll */
+      var main = document.querySelector('main');
+      var ticking = false;
+      function rail() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        main.style.setProperty('--p', max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+        ticking = false;
+      }
+      if (!still) {
+        window.addEventListener('scroll', function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(rail); }
+        }, { passive: true });
+        rail();
+      }
     })();
   </script>
 </body>
